@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@400..800&display=swap');
+
+:root {
+  --bg-color: #F4F4F0;
+  --text-color: #111111;
+  --accent-color: #FF2E00;
+  --highlight-color: #D3FF00;
+  --border-thick: 4px solid var(--text-color);
+  --border-thin: 2px solid var(--text-color);
+  --shadow-offset: 8px 8px 0px var(--text-color);
+  --shadow-offset-hover: 3px 3px 0px var(--text-color);
+  
+  --font-serif: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  margin: 0;
+  background-image: 
+    linear-gradient(var(--text-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--text-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px;
+  /* Make the pattern very subtle */
+  background-blend-mode: overlay;
+  opacity: 0.99; /* Hack for rendering overlay smoothly */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--bg-color);
+  z-index: -1;
+}
+
+/* We put the grid pattern directly on body, but faded */
+body {
+  position: relative;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+  min-height: 100vh;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 640px;
+  background: white;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-offset);
+  padding: 40px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.header {
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  border-bottom: var(--border-thick);
+  padding-bottom: 20px;
+}
+
+.header h1 {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 5rem;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  margin-bottom: 15px;
+}
+
+.header p {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  letter-spacing: -0.02em;
+}
+
+.controls {
+  margin-bottom: 40px;
+}
+
+.input-group {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+input[type="text"] {
+  flex: 1;
+  border: var(--border-thin);
+  padding: 18px;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: var(--bg-color);
+  box-shadow: 4px 4px 0px var(--text-color);
+  transition: all 0.2s ease;
+  outline: none;
+  border-radius: 0;
+  -webkit-appearance: none;
+}
+
+input[type="text"]:focus {
+  background: white;
+  box-shadow: 2px 2px 0px var(--text-color);
+  transform: translate(2px, 2px);
+}
+
+input[type="text"]::placeholder {
+  color: #888;
+}
+
+button {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  cursor: pointer;
+  border: var(--border-thin);
+  background: var(--highlight-color);
+  padding: 0 30px;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0px var(--text-color);
+  transition: all 0.1s ease;
+  color: var(--text-color);
+  border-radius: 0;
+}
+
+button:hover {
+  background: var(--accent-color);
+  color: white;
+}
+
+button:active {
+  box-shadow: 0px 0px 0px var(--text-color);
+  transform: translate(4px, 4px);
+}
+
+.filters {
+  display: flex;
+  gap: 15px;
+}
+
+.filters button {
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  background: white;
+  box-shadow: 3px 3px 0px var(--text-color);
+}
+
+.filters button:hover {
+  background: var(--highlight-color);
+  color: var(--text-color);
+}
+
+.filters button.active {
+  background: var(--text-color);
+  color: var(--highlight-color);
+}
+
+.filters button:active, .filters button.active:active {
+  box-shadow: 0px 0px 0px var(--text-color);
+  transform: translate(3px, 3px);
+}
+
+.task-list {
+  list-style: none;
+  border-top: var(--border-thick);
+  padding-top: 20px;
+}
+
+.empty-state {
+  padding: 40px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111;
+  border: var(--border-thick);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    var(--highlight-color) 10px,
+    var(--highlight-color) 20px
+  );
+  box-shadow: var(--shadow-offset);
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: var(--border-thin);
+  transition: all 0.2s ease;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item.completed {
+  opacity: 0.6;
+}
+
+.task-label {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.checkbox-wrapper {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.checkbox-wrapper input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.custom-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: var(--border-thin);
+  background: white;
+  box-shadow: 3px 3px 0px var(--text-color);
+  transition: all 0.1s ease;
+}
+
+.checkbox-wrapper input:checked ~ .custom-box {
+  background: var(--highlight-color);
+  box-shadow: 0px 0px 0px var(--text-color);
+  transform: translate(3px, 3px);
+}
+
+.checkbox-wrapper input:checked ~ .custom-box::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  width: 7px;
+  height: 14px;
+  border: solid var(--text-color);
+  border-width: 0 4px 4px 0;
+  transform: rotate(45deg);
+}
+
+.task-text {
+  font-size: 1.3rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  position: relative;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.task-item.completed .task-text {
+  color: #666;
+  font-style: italic;
+}
+
+.task-item.completed .task-text::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -2%;
+  width: 104%;
+  height: 4px;
+  background: var(--accent-color);
+  transform: translateY(-50%) rotate(-2deg);
+}
+
+.delete-btn {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+}
+
+.delete-btn svg {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.2s ease, stroke 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: transparent;
+}
+
+.delete-btn:hover svg {
+  stroke: var(--accent-color);
+  transform: rotate(90deg) scale(1.2);
+}
+
+.delete-btn:active {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 3.5rem;
+  }
+  .input-group {
+    flex-direction: column;
+  }
+  button[type="submit"] {
+    padding: 18px;
+  }
+  .filters {
+    flex-wrap: wrap;
+  }
+  .app-container {
+    padding: 25px;
+  }
+}
