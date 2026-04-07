@@ -14,7 +14,7 @@ export default function App() {
     return [
       { id: 1, text: 'Destroy the notion of generic aesthetics', completed: true },
       { id: 2, text: 'Submit final design layout', completed: false },
-      { id: 3, text: 'Drink more water', completed: false }
+      // { id: 3, text: 'Drink more water', completed: false }
     ];
   });
 
@@ -56,9 +56,9 @@ export default function App() {
 
         <div className="controls">
           <form onSubmit={addTask} className="input-group">
-            <input 
-              type="text" 
-              placeholder="WHAT NEEDS TO BE DONE?" 
+            <input
+              type="text"
+              placeholder="WHAT NEEDS TO BE DONE?"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
             />
@@ -66,17 +66,17 @@ export default function App() {
           </form>
 
           <div className="filters">
-            <button 
+            <button
               type="button"
-              className={filter === 'all' ? 'active' : ''} 
+              className={filter === 'all' ? 'active' : ''}
               onClick={() => setFilter('all')}>ALL</button>
-            <button 
+            <button
               type="button"
-              className={filter === 'active' ? 'active' : ''} 
+              className={filter === 'active' ? 'active' : ''}
               onClick={() => setFilter('active')}>ACTIVE</button>
-            <button 
+            <button
               type="button"
-              className={filter === 'completed' ? 'active' : ''} 
+              className={filter === 'completed' ? 'active' : ''}
               onClick={() => setFilter('completed')}>COMPLETED</button>
           </div>
         </div>
@@ -89,18 +89,18 @@ export default function App() {
               <li key={t.id} className={`task-item ${t.completed ? 'completed' : ''}`}>
                 <label className="task-label">
                   <div className="checkbox-wrapper">
-                    <input 
-                      type="checkbox" 
-                      checked={t.completed} 
-                      onChange={() => toggleTask(t.id)} 
+                    <input
+                      type="checkbox"
+                      checked={t.completed}
+                      onChange={() => toggleTask(t.id)}
                     />
                     <span className="custom-box"></span>
                   </div>
                   <span className="task-text">{t.text}</span>
                 </label>
-                <button 
+                <button
                   type="button"
-                  className="delete-btn" 
+                  className="delete-btn"
                   onClick={() => deleteTask(t.id)}
                   aria-label="Delete task"
                 >
