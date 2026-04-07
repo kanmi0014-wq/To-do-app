@@ -14,7 +14,7 @@ export default function App() {
     return [
       { id: 1, text: 'Destroy the notion of generic aesthetics', completed: true },
       { id: 2, text: 'Submit final design layout', completed: false },
-      // { id: 3, text: 'Drink more water', completed: false }
+      { id: 3, text: 'Drink more water', completed: false }
     ];
   });
 
